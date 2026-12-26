@@ -142,7 +142,7 @@
 
         unset IN_NIX_SHELL NIX_BUILD_TOP
         export PATH="/usr/bin:/bin"
-        exec python3 "$BBPORT_STORE/share/bbport/launcher/bbport_launcher.py" "$@"
+        exec python3 "$PATCHED_STORE/share/bbport/launcher/bbport_launcher.py" "$@"
       '';
     };
 
