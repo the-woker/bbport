@@ -1,5 +1,5 @@
 {
-  description = "NixOS FHS environment and patchelf wrapper for Bloodborne (bbport)";
+  description = "NixOS FHS environment, patchelf wrapper, and desktop entry for Bloodborne (bbport)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -142,14 +142,45 @@
 
         unset IN_NIX_SHELL NIX_BUILD_TOP
         export PATH="/usr/bin:/bin"
-        exec python3 "$PATCHED_STORE/share/bbport/launcher/bbport_launcher.py" "$@"
+        exec python3 "$BBPORT_STORE/share/bbport/launcher/bbport_launcher.py" "$@"
       '';
     };
+
+    desktopItemPlay = pkgs.makeDesktopItem {
+      name = "bloodborne-bbport";
+      desktopName = "Bloodborne";
+      genericName = "Action RPG";
+      comment = "Launch Bloodborne via bbport";
+      exec = "bbport --play";
+      icon = "input-gaming";
+      categories = ["Game"];
+      terminal = false;
+    };
+
+    desktopItemLauncher = pkgs.makeDesktopItem {
+      name = "bloodborne-bbport-launcher";
+      desktopName = "Bloodborne (bbport Launcher)";
+      genericName = "Game Launcher";
+      comment = "Configure Bloodborne settings, mods, and online options";
+      exec = "bbport";
+      icon = "input-gaming";
+      categories = ["Game" "Settings"];
+      terminal = false;
+    };
+
+    bbportPackage = pkgs.symlinkJoin {
+      name = "bbport";
+      paths = [
+        bbportFhs
+        desktopItemPlay
+        desktopItemLauncher
+      ];
+    };
   in {
-    packages.${system}.default = bbportFhs;
+    packages.${system}.default = bbportPackage;
     apps.${system}.default = {
       type = "app";
-      program = "${bbportFhs}/bin/bbport";
+      program = "${bbportPackage}/bin/bbport";
     };
   };
 }
