@@ -136,8 +136,8 @@
         fi
 
         export BB_PREBUILT="1"
-          export BB_GAME_PROFILE="${BB_GAME_PROFILE:-CUSA03173}"
-          export BB_NP_COUNTRY="${BB_NP_COUNTRY:-us}"
+          export BB_GAME_PROFILE="''${BB_GAME_PROFILE:-CUSA03173}"
+          export BB_NP_COUNTRY="''${BB_NP_COUNTRY:-us}"
         export BB_VULKANINFO="$(command -v vulkaninfo)"
         export SDL_VIDEODRIVER="''${SDL_VIDEODRIVER:-x11}"
         export LD_LIBRARY_PATH="/run/opengl-driver/lib:/usr/lib:$PATCHED_STORE/lib:$PATCHED_STORE/share/bbport/bin/gpu:${libPath}:''${LD_LIBRARY_PATH:-}"
